@@ -17,6 +17,7 @@ for (const file of ['apple-touch-icon.png', 'favicon-32.png', 'favicon.svg', 'ma
   await copyFile(`assets/${file}`, `dist/assets/${file}`);
 }
 await cp('assets/fonts', 'dist/assets/fonts', { recursive: true });
+await cp('assets/film', 'dist/assets/film', { recursive: true });
 
 const sources = await Promise.all([
   readFile('index.html', 'utf8'),
