@@ -10,11 +10,13 @@ The production target is Cloudflare Pages project `carmine-portfolio`, with `car
 
 ## Content and design
 
-Relua, a shipped desktop product, leads the portfolio, followed by Umbratic, Crytica Security experience and a concise UpDrafted entry. Each project has visible imagery, a concise architecture explanation, optional engineering details, and links to source or the project website. The full résumé remains available separately.
+The first screen pairs a concise first-person introduction and résumé download with real product pixels from Umbratic (theme-matched in light and dark) and a preview of Relua. Below the intro, Umbratic leads with an interactive SVG/DOM illustration where visitors pick 1 to 8 parallel workers, watch model names mask inside the blind reviewer gate, see one lane travel back for a fix, and watch each approved task land as its own commit on the project branch. Relua uses an asymmetric two-column layout with sticky media, followed by Crytica Security experience, a brief UpDrafted entry, a short "How I work" section, and contact links. Engineering notes for Umbratic and Relua sit directly on the page as two concise prose blocks per product.
 
-The design uses self-hosted Geist, more openly spaced personal typography, a neutral silver navigation surface, a continuous translucent canvas, and real product captures. The introduction emphasizes secure systems and architecture; decorative eyebrow labels are omitted. Native scrolling, focus states, reduced motion, reduced transparency, and increased contrast are supported. No runtime third-party requests, analytics, or animation dependencies are required.
+The visual system shares the warm neutral light palette (`#f7f7f5` page, `#1d1d1b` ink), charcoal dark mode (`#161618` page, `#1f1f22` surface, `#ececea` text), tight self-hosted Geist headings, aligned section rules, and a single restrained blue accent (`#1b5eb0` light / `#7db9f2` dark) of the Umbratic and Relua sites. It follows system light and dark themes automatically, avoids glass effects, decorative eyebrows, and badge walls, and respects `prefers-reduced-motion`, `prefers-contrast`, and the strict Content-Security-Policy in `_headers`.
 
-Screenshots open in a keyboard-accessible viewer with arrow navigation, Escape, and focus return. Without JavaScript they open as ordinary image links. Umbratic captures were refreshed from the actual development renderer on November 8, 2026 with clearly identified sample content. Relua uses a genuine November 19, 2026 macOS capture from the Relua website (`review-nature-light.jpg`, Pexels footage, demo comments).
+The interactive illustration supports Play/Pause, Step, Restart, and 1 to 8 worker selection by mouse and keyboard, pauses automatically off screen, steps without travel under reduced motion, and renders a finished 3-worker still without JavaScript. Screenshots open in a keyboard-accessible lightbox with arrow navigation, Escape, and focus return, and fall back to ordinary image links without JavaScript.
+
+The header and 404 page use the C-hexagon mark at `assets/mark.svg` (`fill="currentColor"`), paired with `assets/favicon.svg`, `assets/favicon-32.png`, and `assets/apple-touch-icon.png`. `npm run build` copies only referenced images into `dist/assets/images/`.
 
 ## Resume
 
@@ -26,13 +28,13 @@ Project descriptions were checked against implementation files and release workf
 
 ## Assets
 
-- The active Umbratic screenshots are current November 8, 2026 renderer captures with sample content. Earlier captures remain unreferenced historical assets.
+- Active Umbratic screenshots are current optimized WebP captures copied from `UmbraticWebsite/assets/shots/`: `umbratic-demo-light.webp` (2560 × 1520, workspace) and `umbratic-review-light.webp` / `umbratic-review-dark.webp` (1744 × 1440, theme-aware blind review thread). Earlier `umbratic-*.jpg` captures remain unreferenced historical assets.
 - `relua-review.jpg` is `ReluaWebsite/site/assets/review-nature-light.jpg`, a genuine macOS window capture taken November 19, 2026 from a seeded throwaway library, resized to 2000 × 1200. It shows Pexels coastal footage (free under the Pexels license), arrow and ellipse drawings, an illustrative comment and reply, and the filmstrip timeline. The older `gamepack-review.png` is no longer referenced.
 - UpDrafted screenshots show real components and styles in an isolated harness with fictional recruiting accounts. API, authentication, and subscription responses are fixtures; no live messages or database writes were used.
 - Infernal screenshots are native captures from `Infernal-Windows-v0.1.0-2026-09-21`, showing Maelstrom in the shooting range.
 - `hero-metal.jpg` and its mobile variant were generated for the earlier hero revision. They are no longer referenced by the page; the current hero shows the authentic product capture directly.
-- `social-card.png` is generated from text and shapes by `tools/create-social.py`.
-- The favicon is an abstract split square, with black/white contrast adapted to the browser theme. `tools/create-favicon.py` generates the SVG and a 32-pixel PNG fallback from the same geometry. Both the portfolio and error page use it.
+- `social-card.png` (1200 × 630) is rendered by `tools/create-social.mjs` using headless Chromium, self-hosted Geist, `assets/mark.svg`, and `assets/images/umbratic-demo-light.webp`.
+- The mark (`assets/mark.svg`) and icon set (`assets/favicon.svg`, `assets/favicon-32.png`, `assets/apple-touch-icon.png`) are the final C-hexagon brand assets, used on both the portfolio and 404 page.
 
 Original screenshot bytes are preserved. CSS crops and frames images for layout. Geist 1.7.2 and its license are in `assets/fonts/`. GSAP 3.15.0 and ScrollTrigger are in `assets/vendor/` with their license headers. To refresh vendor files, run `npm ci --legacy-peer-deps --ignore-scripts` and copy the corresponding package files; Next.js peer dependencies are unnecessary for this vanilla site.
 

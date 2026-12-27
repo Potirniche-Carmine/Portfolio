@@ -1,16 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <title>Carmine Potirniche</title>
   <style>
-    .tile { fill: #111214; }
-    .mark { fill: #f1f2f4; }
+    .tile { fill: #101011; }
+    .mark { fill: #F4F5F7; }
     @media (prefers-color-scheme: dark) {
-      .tile { fill: #f1f2f4; }
-      .mark { fill: #111214; }
+      .tile { fill: #F4F5F7; }
+      .mark { fill: #101011; }
     }
   </style>
-  <rect class="tile" width="32" height="32" rx="4"/>
-  <g class="mark">
-    <polygon points="4,4 28,4 4,22"/>
-    <polygon points="28,10 28,28 4,28"/>
-  </g>
+  <rect class="tile" width="32" height="32" rx="6"/>
+  <path class="mark" transform="translate(4.107 4.500) scale(0.044922)" d="M 516.15 126 L 443.41 0 L 147.8 0 L 0 256 L 147.8 512 L 443.41 512 L 516.15 386 L 398.37 386 L 384.52 410 L 206.69 410 L 117.78 256 L 206.69 102 L 384.52 102 L 398.37 126 Z"/>
 </svg>

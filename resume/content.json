@@ -12,11 +12,11 @@
       "dates": "Nov. 2025 - Present",
       "location": "Reno, NV",
       "bullets": [
-        "Architected and built Crytica's multi-tenant administration platform as sole developer: a C backend service, CLI, and JavaScript/PHP web console with <b>100+ API operations</b>, from requirements to release.",
-        "Designed its security model: privilege-separated services, a schema-validated binary IPC protocol, database-enforced RBAC with per-tenant scoping, and a fixed catalog of <b>300+ prepared SQL statements</b>.",
-        "Built the RHEL 9 installer and setup wizard, rewrote the SSH deployment daemon, and wrote a checksum-verified schema migrator; cut full deployments across <b>3--12 servers</b> to <b>under 5 minutes</b>.",
-        "Orchestrated <b>hundreds of AI agents and subagents</b>, gating their work with code review, <b>2,600+ unit tests</b> run under sanitizers in CI, and black-box end-to-end installs of multi-server environments.",
-        "Led a C synchronization rewrite across <b>9+ distributed ledgers</b>, cutting sync time by <b>85%</b>."
+        "Led a C synchronization rewrite across <b>9+ distributed ledgers</b>, cutting sync time by <b>85%</b>.",
+        "Designed Crytica's platform security model: privilege-separated C services, schema-validated binary IPC, database-enforced per-tenant RBAC, and a fixed catalog of <b>300+ prepared SQL statements</b>.",
+        "Architected and built that multi-tenant administration platform as sole developer from requirements to release: C backend service, CLI, and JavaScript/PHP web console with <b>100+ API operations</b>.",
+        "Cut full deployments across <b>3--12 servers</b> to <b>under 5 minutes</b> by building the RHEL 9 installer and setup wizard, rewriting the SSH deployment daemon, and adding checksum verification to schema migrations.",
+        "Directed coding agents across the codebase, gating integration with code review, <b>2,600+ unit tests</b> run under ASan/UBSan in CI, and black-box end-to-end installs of multi-server environments."
       ]
     },
     {
@@ -25,10 +25,10 @@
       "dates": "Oct. 2026 - Present",
       "location": "Remote",
       "bullets": [
-        "Founded and shipped Relua, a free macOS/Windows video annotation app; released the <b>v0.1.0 public beta</b> with signed installers for <b>4 OS/CPU targets</b>, a docs site, and Stripe-funded plans.",
-        "Architected a React Native/TypeScript UI over a <b>Rust/SQLite core</b>, bridging native AVPlayer (macOS) and MediaPlayer (Windows) playback through C++/Objective-C++ for frame-exact comments.",
+        "Architected a React Native/TypeScript UI over a <b>Rust/SQLite core</b>, bridging native AVPlayer (macOS) and MediaPlayer (Windows) playback through <b>C++/Objective-C++</b> for frame-exact comments.",
         "Designed local-first sync over iCloud Drive, Google Drive, and OneDrive folders: a two-way merge of append-only comments with last-change-wins edits that tolerates late or partial cloud writes.",
-        "Built the release path: macOS signing and notarization, <b>SHA-256-verified updates with rollback</b>, BLAKE3 content-addressed media, and a harness measuring CPU, memory, and playback."
+        "Built the release and verification path: macOS signing and notarization, <b>SHA-256-verified updates with rollback</b>, BLAKE3 content-addressed media, and a harness measuring CPU, memory, and playback.",
+        "Founded and shipped Relua (proprietary, free to use), releasing the <b>v0.1.0 public beta</b> in Nov. 2026 with signed installers for <b>4 OS/CPU targets</b>, a docs site, and Stripe-funded plans."
       ],
       "url": "https://relua.us"
     }
@@ -36,12 +36,14 @@
   "projects": [
     {
       "name": "Umbratic",
-      "role": "AI Workspace & Agent Runtime",
-      "dates": "Mar. 2025 - Present",
+      "role": "MIT Open-Source Multi-Agent Workspace",
+      "dates": "Mar. 2026 - Present",
+      "url": "https://umbratic.ai",
+      "repo": "https://github.com/Potirniche-Carmine/Umbratic",
       "bullets": [
-        "Built an Electron/React AI workspace backed by a Rust agent runtime and Go model gateway, supporting local inference (llama.cpp), self-hosted models (vLLM), and integrations with Codex and Claude Code.",
-        "Implemented an <b>agent execution harness</b> with dependency-aware parallel tools, context compaction, resumable state, bounded retries, cancellation, and permission checks for workspace operations.",
-        "Implemented team-filtered Qdrant retrieval (RAG), device enrollment, and revocation for model access."
+        "Built an MIT open-source workspace (macOS, Windows, Linux) with a <b>Rust engine</b> and <b>React Native</b> UI coordinating five coding CLIs (Claude Code, Codex, Antigravity, Grok Build, OpenCode).",
+        "Orchestrated a lead agent delegating to <b>up to eight parallel workers</b> in separate Git worktrees, with an optional blind reviewer (model identities hidden) checking changes before commits land.",
+        "Persisted messages, tool activity, and sessions in <b>SQLite (WAL)</b> with pre-upgrade backups and DB recovery; encrypted local WebSocket traffic (AES-256-GCM) and integrated Playwright MCP."
       ]
     },
     {
@@ -66,19 +68,15 @@
     ],
     [
       "Systems & Delivery",
-      "Linux (RHEL 9), systemd, SELinux, NGINX, CMake, Docker, GitHub Actions, CI/CD"
+      "Linux (RHEL 9), systemd, SELinux, NGINX, CMake, Git, Docker, GitHub Actions, CI/CD"
     ],
     [
       "Frameworks & Data",
-      "React, React Native, Next.js, Electron, SQLite, PostgreSQL, MySQL, REST APIs"
+      "React, React Native, Next.js, SQLite, PostgreSQL, MySQL, REST APIs, MCP"
     ],
     [
       "Security & Testing",
       "RBAC, row-level security, privilege separation, encryption, ASan/UBSan, Playwright"
-    ],
-    [
-      "AI & Agents",
-      "Agent orchestration, tool calling, context compaction, RAG, Qdrant, llama.cpp, vLLM"
     ]
   ]
 }

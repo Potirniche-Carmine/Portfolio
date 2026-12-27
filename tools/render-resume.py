@@ -41,11 +41,23 @@ def create_source(data):
                     "    {" + tex(row["role"]) + "}{" + date(row["dates"]) + "}",
                 ])
             else:
-                lines.extend([
-                    r"  \resumeProjectHeading",
-                    r"    {\textbf{" + tex(row["name"]) + r"} $|$ \emph{"
-                    + tex(row["role"]) + "}}{" + date(row["dates"]) + "}",
-                ])
+                links = []
+                if row.get("url"):
+                    links.append(r"\href{" + row["url"] + "}{" + tex(row["url"].split("//")[-1]) + "}")
+                if row.get("repo"):
+                    links.append(r"\href{" + row["repo"] + "}{" + tex(row["repo"].split("//")[-1]) + "}")
+                if links:
+                    lines.extend([
+                        r"  \resumeSubheading",
+                        "    {" + tex(row["name"]) + r" $|$ " + r" $|$ ".join(links) + "}{" + date(row["dates"]) + "}",
+                        "    {" + tex(row["role"]) + "}{}",
+                    ])
+                else:
+                    lines.extend([
+                        r"  \resumeProjectHeading",
+                        r"    {\textbf{" + tex(row["name"]) + r"} $|$ \emph{"
+                        + tex(row["role"]) + "}}{" + date(row["dates"]) + "}",
+                    ])
             lines.append(r"    \resumeItemListStart")
             lines.extend(r"      \resumeItem{" + tex(bullet) + "}" for bullet in row["bullets"])
             lines.append(r"    \resumeItemListEnd")
